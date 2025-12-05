@@ -2,49 +2,112 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Kids Math Game </title>
+  <title>Math Game </title>
   <link rel="stylesheet" href="styles/style.css">
-  
+  <script src="js/jquery-3.7.1.min.js" defer></script>
   <script src="js/script.js" defer></script>
+
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>Welcome to the Kids Math Game </h1>
+      <h1>Welcome to the Math Game </h1>
       <p>Sharpen your math skills while having fun!</p>
     </header>
 
-    <section class="info">
-      <h2>About the Game</h2>
-      <p>
-        This is a simple text-based math game. 
-        You will be given random math challenges such as addition, subtraction, multiplication, and division.
-        Answer correctly to score points and see if you can beat the computer!
-      </p>
-    </section>
+    <div class="main-content">
+     
+      <div class="description-column">
+        <section class="info">
+          <h2>About the Game</h2>
+          <p>
+            This is a simple text-based math game. 
+            You will be given random math challenges such as addition, subtraction, multiplication, and division.
+            Answer correctly to score points and see if you can beat the computer!
+          </p>
+        </section>
 
-    <section class="how-to-play">
-      <h2>How to Play? </h2>
-      <ol>
-        <li>Choose how many rounds you want to play (1–5).</li>
-        <li>Enter two numbers when prompted.</li>
-        <li>The game will randomly select an operation (+ - X /).</li>
-        <li>Type your answer into the prompt box.</li>
-        <li>Earn points for correct answers. More than half correct = You win!</li>
-      </ol>
-    </section>
+        <section class="how-to-play">
+          <h2>How to Play? </h2>
+          <ol>
+            <li>Choose how many rounds you want to play (1–5).</li>
+            <li>Enter two numbers when prompted.</li>
+            <li>The game will randomly select an operation (+ - X /).</li>
+            <li>Type your answer into the box.</li>
+            <li>Earn points for correct answers. More than half correct = You win!</li>
+          </ol>
+        </section>
+      </div>
 
-    <section class="start">
-      <h2>Ready to Play?</h2>
-      <p>Click the button below to launch the game!</p>
-      
-      <button onclick="startGame()">Start Game</button>
-      <button onclick="showTips()">Show Tip</button>
+     
+      <div class="game-column">
+        <section class="start" id="welcome-section">
+          <h2>Ready to Play?</h2>
+          <p>Click the button below to launch the game!</p>
+          
+          <button id="start-btn">Start Game</button>
+          <button id="show-tips-btn">Show Tip</button>
+        </section>
 
-    </section>
+        <section class="game-interface" id="game-interface" style="display: none;">
+          <div id="game-status">
+            <h2 id="welcome-name" style="display: none;">Welcome <span id="playername-disp"></span> </h2>
+            <h2>Round <span id="current-round">1</span> of <span id="total-rounds">5</span></h2>
+            <p> Score: <span id="current-score">0</span></p>
+            <p> Wincount: <span id="win-score">0</span></p>
+            <p> Losecount: <span id="lose-score">0</span></p>
+          </div>
+
+          <div id="rounds-selection" class="input-section">
+            <h3 id="player-name-label">Enter player name:</h3>
+            <div id="player-name-group" class="input-group">
+            <input type="text" id="playername-input" />
+            </div>
+            <h3>How many rounds would you like to play?</h3>
+            <input type="number" id="rounds-input" min="1" max="5" value="3" />
+            <button id="start-rounds-btn">Start Rounds</button>
+          </div>
+
+          <div id="question-section" class="input-section" style="display: none;">
+            
+            <h3 id="question-text">Enter the numbers:</h3>
+            <div class="input-group">
+              <label for="num1-input">First number:</label>
+              <input type="number" id="num1-input" min="0" />
+            </div>
+            <div class="input-group">
+              <label for="num2-input">Second number:</label>
+              <input type="number" id="num2-input" min="0" />
+            </div>
+            <button id="submit-numbers-btn">Submit Numbers</button>
+          </div>
+
+          <div id="answer-section" class="input-section" style="display: none;">
+            <h3 id="math-question">What is the answer?</h3>
+            <div class="input-group">
+              <label for="answer-input">Your answer:</label>
+              <input type="number" id="answer-input" min="0" />
+            </div>
+            <button id="submit-answer-btn">Submit Answer</button>
+          </div>
+
+          <div id="result-section" class="input-section" style="display: none;">
+            <h3 id="result-message"></h3>
+            <button id="next-round-btn">Next Round</button>
+            <button id="end-game-btn">End Game</button>
+          </div>
+
+          <div id="final-result" class="input-section" style="display: none;">
+            <h2 id="final-message"></h2>
+            <button id="play-again-btn">Play Again</button>
+          </div>
+        </section>
+      </div>
+    </div>
+    
 
     <footer>
-      <p>Kids Math Game</p>
+      <p>Math Game @ 2025  </p>
     </footer>
   </div>
 </body>
